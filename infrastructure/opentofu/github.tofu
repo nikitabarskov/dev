@@ -198,7 +198,7 @@ resource "github_repository" "main" {
   }
 
   template {
-    owner      = github_repository.template.owner
+    owner      = local.github_owner
     repository = github_repository.template.name
   }
 
