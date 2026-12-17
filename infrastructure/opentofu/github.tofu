@@ -196,6 +196,8 @@ resource "github_repository" "main" {
   lifecycle {
     ignore_changes = [
       security_and_analysis,
+      # GitHub applies a template only when it creates a repository.
+      template,
     ]
   }
 
