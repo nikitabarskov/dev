@@ -5,6 +5,12 @@ FROM spacelift AS main
 
 COPY --from=op /usr/local/bin/op /usr/local/bin/op
 
+# The 1Password provider v3 is linked against glibc; the base image uses musl.
+# https://github.com/1Password/terraform-provider-onepassword/issues/340
+USER root
+# hadolint ignore=DL3018
+RUN apk add --no-cache gcompat
+
 WORKDIR /tmp
 
 USER spacelift
