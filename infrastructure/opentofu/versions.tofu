@@ -16,7 +16,7 @@ terraform {
     }
     random = {
       source  = "hashicorp/random"
-      version = ">=3.0.0,<4"
+      version = ">= 3.0.0, < 4"
     }
     spacelift = {
       source  = "spacelift-io/spacelift"
