@@ -24,7 +24,7 @@ terraform {
     }
     onepassword = {
       source  = "1password/onepassword"
-      version = ">=2,<3"
+      version = "< 4"
     }
   }
 }
