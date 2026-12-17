@@ -38,24 +38,12 @@ locals {
   }
 }
 
+# Policies and permission groups follow the order the Cloudflare API returns.
+# Provider v5.30+ compares them by position, so another order plans an update
+# that resets the token value in state.
 resource "cloudflare_api_token" "barskov_dev" {
   name = "spacelift-barskov-dev"
   policies = [
-    {
-      effect = "allow"
-      permission_groups = [
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["DNS Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["DNS Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Transform Rules Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Transform Rules Write"].id },
-      ]
-      resources = jsonencode({
-        "com.cloudflare.api.account.zone.*" = "*"
-      })
-    },
     {
       effect = "allow"
       permission_groups = [
@@ -65,7 +53,22 @@ resource "cloudflare_api_token" "barskov_dev" {
       resources = jsonencode({
         "com.cloudflare.api.account.${local.cloudflare_account_id}" = "*"
       })
-    }
+    },
+    {
+      effect = "allow"
+      permission_groups = [
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Transform Rules Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Transform Rules Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["DNS Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["DNS Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Write"].id },
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.zone.*" = "*"
+      })
+    },
   ]
   status = "active"
 }
@@ -75,8 +78,8 @@ resource "cloudflare_api_token" "github_actions_barskov_dev" {
   policies = [{
     effect = "allow"
     permission_groups = [
-      { id = local.cloudflare_api_token_permission_groups.r2["Workers R2 Storage Bucket Item Read"].id },
       { id = local.cloudflare_api_token_permission_groups.r2["Workers R2 Storage Bucket Item Write"].id },
+      { id = local.cloudflare_api_token_permission_groups.r2["Workers R2 Storage Bucket Item Read"].id },
     ]
     resources = jsonencode({
       "com.cloudflare.edge.r2.bucket.*" = "*"
@@ -91,50 +94,50 @@ resource "cloudflare_api_token" "spacelift" {
     {
       effect = "allow"
       permission_groups = [
+        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Transform Rules Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Transform Rules Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Account Settings Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Read"].id },
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.${local.cloudflare_account_id}" = "*"
+      })
+    },
+    {
+      effect = "allow"
+      permission_groups = [
+        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Account Settings Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Read"].id },
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.${local.cloudflare_account_id}" = "*"
+      })
+    },
+    {
+      effect = "allow"
+      permission_groups = [
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["DNS Write"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["DNS Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Read"].id },
+        { id = local.cloudflare_api_token_permission_groups.zone["Zone Write"].id },
+      ]
+      resources = jsonencode({
+        "com.cloudflare.api.account.zone.*" = "*"
+      })
+    },
+    {
+      effect = "allow"
+      permission_groups = [
         { id = local.cloudflare_api_token_permission_groups.user["API Tokens Read"].id },
         { id = local.cloudflare_api_token_permission_groups.user["API Tokens Write"].id },
         { id = local.cloudflare_api_token_permission_groups.user["User Details Read"].id },
       ]
       resources = jsonencode({
         "com.cloudflare.api.user.${data.cloudflare_user.me.id}" = "*"
-      })
-    },
-    {
-      effect = "allow"
-      permission_groups = [
-        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Account Settings Read"].id },
-      ]
-      resources = jsonencode({
-        "com.cloudflare.api.account.${local.cloudflare_account_id}" = "*"
-      })
-    },
-    {
-      effect = "allow"
-      permission_groups = [
-        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Account API Tokens Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Account Settings Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Transform Rules Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.account["Transform Rules Write"].id },
-      ]
-      resources = jsonencode({
-        "com.cloudflare.api.account.${local.cloudflare_account_id}" = "*"
-      })
-    },
-    {
-      effect = "allow"
-      permission_groups = [
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["Zone Settings Write"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["DNS Read"].id },
-        { id = local.cloudflare_api_token_permission_groups.zone["DNS Write"].id },
-      ]
-      resources = jsonencode({
-        "com.cloudflare.api.account.zone.*" = "*"
       })
     },
   ]
