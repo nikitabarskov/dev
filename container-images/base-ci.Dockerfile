@@ -1,4 +1,4 @@
-FROM docker.io/library/fedora:44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e AS main
+FROM docker.io/library/fedora:46@sha256:78bb31de333664aa76c4bf54306791cd294c0bd4fbcfc4346e2286261de544c4 AS main
 
 LABEL org.opencontainers.image.title="base-ci" \
       org.opencontainers.image.description="Base CI image with mise on Fedora" \
