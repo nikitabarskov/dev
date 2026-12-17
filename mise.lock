@@ -217,7 +217,7 @@ url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177535"
 
 [[tools.oxfmt]]
-version = "0.54.0"
+version = "0.83.0"
 backend = "npm:oxfmt"
 
 [[tools.tflint]]
