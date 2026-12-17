@@ -27,9 +27,9 @@ resource "gitlab_project" "projects" {
 }
 
 resource "gitlab_branch_protection" "main" {
-  for_each           = local.projects
-  branch             = "main"
-  project            = gitlab_project.projects[each.value].id
-  push_access_level  = "maintainer"
-  merge_access_level = "maintainer"
+  for_each         = local.projects
+  branch           = "main"
+  project          = gitlab_project.projects[each.value].id
+  allowed_to_push  = [{ access_level = "maintainer" }]
+  allowed_to_merge = [{ access_level = "maintainer" }]
 }
