@@ -63,8 +63,7 @@ locals {
       ]
     }
     "dev" = {
-      homepage_url = "https://dev-tau-seven.vercel.app/"
-      visibility   = "public"
+      visibility = "public"
       topics = [
         "github",
         "infrastructure",
@@ -158,6 +157,9 @@ locals {
     "meetup-2026-03-27" = {
       visibility = "public"
       archived   = true
+    }
+    "skills" = {
+      visibility = "public"
     }
   }
 }
