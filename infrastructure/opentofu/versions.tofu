@@ -8,7 +8,7 @@ terraform {
     }
     github = {
       source  = "integrations/github"
-      version = ">=6.0.0,<6.8.0"
+      version = "< 6.14.0"
     }
     gitlab = {
       source  = "gitlabhq/gitlab"
