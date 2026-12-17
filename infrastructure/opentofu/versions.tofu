@@ -20,7 +20,7 @@ terraform {
     }
     spacelift = {
       source  = "spacelift-io/spacelift"
-      version = ">=1.0.0,<2"
+      version = ">= 1.0.0, < 2"
     }
     onepassword = {
       source  = "1password/onepassword"
