@@ -12,7 +12,7 @@ terraform {
     }
     gitlab = {
       source  = "gitlabhq/gitlab"
-      version = ">=18.0.0,<19"
+      version = ">= 18.0.0, < 19"
     }
     random = {
       source  = "hashicorp/random"
