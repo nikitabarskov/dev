@@ -149,20 +149,20 @@ provider "registry.opentofu.org/integrations/github" {
 }
 
 provider "registry.opentofu.org/spacelift-io/spacelift" {
-  version     = "1.40.0"
+  version     = "1.62.0"
   constraints = ">= 1.0.0, < 2.0.0"
   hashes = [
-    "h1:4qESC7ZnRVRRdb9ek9tPjQEMf6CfVOdXJvFywmJFXqU=",
-    "h1:BmTIfZJQyAeMXRoerNJ8Z5Q3odg3kjoU8KasAMtGbzw=",
-    "h1:IwKxV6oVvXvEH3fhKBRQOLWfuKb17fua3/tXJy6Bacg=",
-    "h1:RGx/G1Pf7mVG4OaRajoisuKHM4kG6k4v/2dmF+qUjVA=",
-    "h1:dhtHcU8rgRpDxykgVWVcgBlTFDLdEEGCWHwSJU8Syos=",
-    "h1:tJGpChjUoagh80LIcyxOeo2GeJqDMCY2P9rHnpLgoj8=",
-    "zh:0cd0b67b1c8a65ea37e0ac1705d1693c0b8fe6dd66e514368a188fbc4e852ae6",
-    "zh:538624fd035e0c7b01b40ff1f3c649987add1915a5d0bcd2b13a27d0ea626a4f",
-    "zh:66bd757402ef90a6ab9247337b4e208628baba7eb76f3431d2c61bc0aa18d225",
-    "zh:820b2610fbdee8617bfe4e9c456af0c2826948608d598786d93bc6e31e47ba96",
-    "zh:826222c190611c0e6b6932874f505876892764b124355d24885e2f8102da9401",
-    "zh:dce6f1f0f7959fba1c911aa042a2d7b454234e825cac651cd189bf32657e7507",
+    "h1:7TjZSK56xDMIKJS9Hvflf+9fVl03dlkQLgfXQG9bA3c=",
+    "h1:9pIXkYe+/3fax+moSHq6sXTQh8LOwbw8dD/p7kSc0kc=",
+    "h1:MpF0b8hq8BXGka4KDBxHgh9HxcTsDAJ72+AHt1UE0mw=",
+    "h1:PRplIZndDzhsutuEaOi2cYhJJmnUTOk6yVqJak9QuBg=",
+    "h1:RKDJC0QJuzG4Df2z8VmK+myGWMcI7WE3Ns38OQuREFw=",
+    "h1:US0Vvk6Kp1/46LWLyD/NflQdOdgDOMZU7esezoNmbjY=",
+    "zh:86e0128f25c2ffe24ce7c20242434fe0ed890d8b0036bcc93d4c3bedb6f371fd",
+    "zh:a7f54e63e0623bc3284a6631e08c2f829302d149fe93b8b51a84aa351af3233a",
+    "zh:ab6901f2de9db28d832b9904883a8e02bfe74e8c945eff4e9518b3d8f0550f34",
+    "zh:c4a3a59e14da320b5d24f60c790abf049a6a181d30af64357bf4ed224e6f1f43",
+    "zh:d6d3e23617afccd2396fa271fb59f6661904229e37b6d2e842785f7e50910dd0",
+    "zh:fe1ada61e56e0ab484d965dde038a64f5c79d38c0b6dc8b175819dc8bdfce89b",
   ]
 }
