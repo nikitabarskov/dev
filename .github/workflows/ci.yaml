@@ -24,7 +24,7 @@ jobs:
   infrastructure-opentofu:
     needs: setup
     if: ${{ needs.setup.outputs.infrastructure-opentofu == 'true' }}
-    uses: ./.github/workflows/infrastructure-opentofu.yaml
+    uses: $/.github/workflows/infrastructure-opentofu.yaml
     permissions:
       contents: read
       packages: read
@@ -91,7 +91,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
-    uses: ./.github/workflows/container-images.yaml
+    uses: $/.github/workflows/container-images.yaml
     permissions:
       contents: read
       packages: write

@@ -161,6 +161,10 @@ locals {
     "skills" = {
       visibility = "public"
     }
+    "autoconsent-build" = {
+      visibility = "private"
+      description = "A temporary repository for Vibe-Coded version of the release pipeline for Autoconsent Extension"
+    }
   }
 }
 
