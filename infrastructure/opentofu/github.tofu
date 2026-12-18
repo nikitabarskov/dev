@@ -1,6 +1,6 @@
 resource "github_repository" "template" {
   name        = "template"
-  description = "A base template repository for all my repositories"
+  description = "The base template that every repository in my OpenTofu stack starts from"
 
   visibility = "public"
 
@@ -54,7 +54,7 @@ locals {
   }
   github_repositories = {
     "autoconsent-build" = {
-      description = "A temporary repository for Vibe-Coded version of the release pipeline for Autoconsent Extension"
+      description = "Temporary pipeline: builds DuckDuckGo's autoconsent extension and signs it as an unlisted AMO add-on for Zen Browser"
       topics = [
         "autoconsent",
         "browser-extension",
@@ -63,6 +63,8 @@ locals {
       ]
     }
     "barskov.dev" = {
+      description  = "My personal website and blog, built with Hugo and served from Cloudflare R2"
+      homepage_url = "https://barskov.dev"
       topics = [
         "blog",
         "hugo",
@@ -72,7 +74,7 @@ locals {
       ]
     }
     "cv" = {
-      description = "Sources for my resume"
+      description = "My CV as one Markdown file, built into a PDF with pandoc and Tectonic"
       visibility  = "public"
       topics = [
         "cv",
@@ -83,7 +85,8 @@ locals {
       ]
     }
     "dev" = {
-      visibility = "public"
+      description = "My personal infrastructure as code: GitHub, GitLab, Cloudflare, and Spacelift in OpenTofu, plus CI images"
+      visibility  = "public"
       topics = [
         "infrastructure",
         "infrastructure-as-code",
@@ -95,7 +98,7 @@ locals {
       ]
     }
     "dotfiles" = {
-      description = "My dev machine configuration via ansible."
+      description = "Symlink-based dotfiles for macOS and Linux: zsh, git, and mise, with a one-command bootstrap"
       visibility  = "public"
       topics = [
         "dotfiles",
@@ -106,6 +109,7 @@ locals {
       ]
     }
     "notes" = {
+      description = "My personal knowledge base, kept as Logseq graphs"
       topics = [
         "notes",
         "knowledge-base",
@@ -113,7 +117,8 @@ locals {
       ]
     }
     "pytest-table-driven-tests" = {
-      visibility = "public"
+      description = "Table-driven tests with pytest, shown on a small FastAPI URL shortener"
+      visibility  = "public"
       topics = [
         "python",
         "pytest",
@@ -123,7 +128,7 @@ locals {
       ]
     }
     "python-grpc-testing-demo" = {
-      description = "A simple demo for `grpc-testing` package"
+      description = "How to unit-test a bidirectional streaming gRPC client in Python with grpcio-testing"
       visibility  = "public"
       topics = [
         "grpc",
@@ -134,7 +139,7 @@ locals {
       ]
     }
     "recipes" = {
-      description = "A collection of usefule recipes for Compose"
+      description = "A collection of Docker Compose recipes"
       visibility  = "public"
       topics = [
         "docker",
@@ -144,7 +149,8 @@ locals {
       ]
     }
     "skills" = {
-      visibility = "public"
+      description = "Small, focused agent skills for Claude Code, Codex, and OpenCode: one job each, no ceremony"
+      visibility  = "public"
       topics = [
         "agent-skills",
         "claude-code",
@@ -154,7 +160,7 @@ locals {
       ]
     }
     "stars-keeper" = {
-      description = "I use it to keep track of my starred repositories and to categorize them"
+      description = "A Go CLI that tracks and categorizes GitHub stars, so the one you need is easy to find"
       visibility  = "public"
       topics = [
         "github",
@@ -201,6 +207,7 @@ locals {
       archived = true
     }
     "spr-ctl" = {
+      description = "A CLI to manage stacked pull requests"
       collaborators = [
         {
           username   = "artemnorin"
