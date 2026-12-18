@@ -109,18 +109,6 @@ locals {
     "skills" = {
       visibility = "public"
     }
-    "spr-ctl" = {
-      collaborators = [
-        {
-          username   = "artemnorin"
-          permission = "push"
-        },
-        {
-          username   = "art4noir"
-          permission = "push"
-        },
-      ]
-    }
     "stars-keeper" = {
       description = "I use it to keep track of my starred repositories and to categorize them"
       visibility  = "public"
@@ -163,6 +151,19 @@ locals {
       archived = true
     }
     "sandbox-volur" = {
+      archived = true
+    }
+    "spr-ctl" = {
+      collaborators = [
+        {
+          username   = "artemnorin"
+          permission = "push"
+        },
+        {
+          username   = "art4noir"
+          permission = "push"
+        },
+      ]
       archived = true
     }
   }
