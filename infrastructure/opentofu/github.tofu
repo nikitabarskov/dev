@@ -55,8 +55,22 @@ locals {
   github_repositories = {
     "autoconsent-build" = {
       description = "A temporary repository for Vibe-Coded version of the release pipeline for Autoconsent Extension"
+      topics = [
+        "autoconsent",
+        "browser-extension",
+        "firefox-addon",
+        "zen-browser",
+      ]
     }
-    "barskov.dev" = {}
+    "barskov.dev" = {
+      topics = [
+        "blog",
+        "hugo",
+        "personal-website",
+        "cloudflare-r2",
+        "opentofu",
+      ]
+    }
     "cv" = {
       description = "Sources for my resume"
       visibility  = "public"
@@ -64,14 +78,20 @@ locals {
         "cv",
         "curriculum-vitae",
         "resume",
+        "markdown",
+        "pandoc",
       ]
     }
     "dev" = {
       visibility = "public"
       topics = [
-        "github",
         "infrastructure",
-        "terraform",
+        "infrastructure-as-code",
+        "opentofu",
+        "github",
+        "gitlab",
+        "cloudflare",
+        "spacelift",
       ]
     }
     "dotfiles" = {
@@ -79,15 +99,28 @@ locals {
       visibility  = "public"
       topics = [
         "dotfiles",
-        "ansible",
-        "automation",
         "dotfiles-macos",
-        "dotfiles-ubuntu",
+        "dotfiles-linux",
+        "shell",
+        "zsh",
       ]
     }
-    "notes" = {}
+    "notes" = {
+      topics = [
+        "notes",
+        "knowledge-base",
+        "logseq",
+      ]
+    }
     "pytest-table-driven-tests" = {
       visibility = "public"
+      topics = [
+        "python",
+        "pytest",
+        "table-driven-tests",
+        "testing",
+        "fastapi",
+      ]
     }
     "python-grpc-testing-demo" = {
       description = "A simple demo for `grpc-testing` package"
@@ -95,6 +128,9 @@ locals {
       topics = [
         "grpc",
         "python",
+        "grpcio-testing",
+        "testing",
+        "unit-testing",
       ]
     }
     "recipes" = {
@@ -103,18 +139,29 @@ locals {
       topics = [
         "docker",
         "compose",
+        "docker-compose",
         "recipes",
       ]
     }
     "skills" = {
       visibility = "public"
+      topics = [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "opencode",
+        "llms",
+      ]
     }
     "stars-keeper" = {
       description = "I use it to keep track of my starred repositories and to categorize them"
       visibility  = "public"
       topics = [
-        "stars",
         "github",
+        "github-stars",
+        "stars",
+        "go",
+        "cli",
       ]
     }
 
