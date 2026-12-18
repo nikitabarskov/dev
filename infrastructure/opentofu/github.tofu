@@ -53,6 +53,10 @@ locals {
     actions_secrets        = {}
   }
   github_repositories = {
+    "autoconsent-build" = {
+      description = "A temporary repository for Vibe-Coded version of the release pipeline for Autoconsent Extension"
+    }
+    "barskov.dev" = {}
     "cv" = {
       description = "Sources for my resume"
       visibility  = "public"
@@ -70,6 +74,63 @@ locals {
         "terraform",
       ]
     }
+    "dotfiles" = {
+      description = "My dev machine configuration via ansible."
+      visibility  = "public"
+      topics = [
+        "dotfiles",
+        "ansible",
+        "automation",
+        "dotfiles-macos",
+        "dotfiles-ubuntu",
+      ]
+    }
+    "notes" = {}
+    "pytest-table-driven-tests" = {
+      visibility = "public"
+    }
+    "python-grpc-testing-demo" = {
+      description = "A simple demo for `grpc-testing` package"
+      visibility  = "public"
+      topics = [
+        "grpc",
+        "python",
+      ]
+    }
+    "recipes" = {
+      description = "A collection of usefule recipes for Compose"
+      visibility  = "public"
+      topics = [
+        "docker",
+        "compose",
+        "recipes",
+      ]
+    }
+    "skills" = {
+      visibility = "public"
+    }
+    "spr-ctl" = {
+      collaborators = [
+        {
+          username   = "artemnorin"
+          permission = "push"
+        },
+        {
+          username   = "art4noir"
+          permission = "push"
+        },
+      ]
+    }
+    "stars-keeper" = {
+      description = "I use it to keep track of my starred repositories and to categorize them"
+      visibility  = "public"
+      topics = [
+        "stars",
+        "github",
+      ]
+    }
+
+    # Archived
     "experience" = {
       topics = [
         "knowledge",
@@ -83,25 +144,13 @@ locals {
       ]
       archived = true
     }
-    "dotfiles" = {
-      description = "My dev machine configuration via ansible."
-      visibility  = "public"
-      topics = [
-        "dotfiles",
-        "ansible",
-        "automation",
-        "dotfiles-macos",
-        "dotfiles-ubuntu",
-      ]
+    "keycloak-terraform-demo" = {
+      visibility = "public"
+      archived   = true
     }
-    "python-grpc-testing-demo" = {
-      description = "A simple demo for `grpc-testing` package"
-      visibility  = "public"
-      topics = [
-        "grpc",
-        "python",
-      ]
-      archived = false
+    "meetup-2026-03-27" = {
+      visibility = "public"
+      archived   = true
     }
     "prompts" = {
       description = "Prompts I am using with Zed AI assistant"
@@ -113,57 +162,8 @@ locals {
       ]
       archived = true
     }
-    "stars-keeper" = {
-      description = "I use it to keep track of my starred repositories and to categorize them"
-      visibility  = "public"
-      topics = [
-        "stars",
-        "github",
-      ]
-    }
-    "recipes" = {
-      description = "A collection of usefule recipes for Compose"
-      visibility  = "public"
-      topics = [
-        "docker",
-        "compose",
-        "recipes",
-      ]
-    }
     "sandbox-volur" = {
       archived = true
-    }
-    "barskov.dev" = {}
-    "spr-ctl" = {
-      collaborators = [
-        {
-          username   = "artemnorin"
-          permission = "push"
-        },
-        {
-          username   = "art4noir"
-          permission = "push"
-        },
-      ]
-    }
-    "notes" = {}
-    "pytest-table-driven-tests" = {
-      visibility = "public"
-    }
-    "keycloak-terraform-demo" = {
-      visibility = "public"
-      archived   = true
-    }
-    "meetup-2026-03-27" = {
-      visibility = "public"
-      archived   = true
-    }
-    "skills" = {
-      visibility = "public"
-    }
-    "autoconsent-build" = {
-      visibility = "private"
-      description = "A temporary repository for Vibe-Coded version of the release pipeline for Autoconsent Extension"
     }
   }
 }

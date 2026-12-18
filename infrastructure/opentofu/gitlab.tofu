@@ -1,8 +1,8 @@
 locals {
   groups = toset([
-    "soawesometeam",
-    "barskov-public",
     "barskov-internal",
+    "barskov-public",
+    "soawesometeam",
   ])
 }
 
