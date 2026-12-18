@@ -81,6 +81,16 @@ just plan
   `CLOUDFLARE_API_TOKEN="op://<1password-reference>"`.
 - Run `op run -- just <cmd>` to inject secrets from 1Password when needed.
 - Backend is disabled for local runs (`tofu init -backend=false`).
+- GitHub repositories are entries in `local.github_repositories` in
+  `github.tofu`. One `github_repository.main` resource manages all of them.
+  Active repositories come first, in alphabetical order. Archived repositories
+  follow the `# Archived` comment, in alphabetical order, with
+  `archived = true`.
+- To archive a repository, move its entry below `# Archived` and add
+  `archived = true`.
+- Give active repositories a `description` and `topics`. Do not update archived
+  repositories: GitHub makes them read-only.
+- GitLab groups and projects in `gitlab.tofu` are in alphabetical order.
 
 ### CI (`.github/workflows/`)
 
