@@ -101,7 +101,7 @@ locals {
         "grpc",
         "python",
       ]
-      archived = true
+      archived = false
     }
     "prompts" = {
       description = "Prompts I am using with Zed AI assistant"
