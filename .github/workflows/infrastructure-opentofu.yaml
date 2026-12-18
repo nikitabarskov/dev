@@ -10,7 +10,7 @@ jobs:
   main:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/nikitabarskov/base-ci:latest@sha256:b2adf5199e4e35b22b6be422e990b2e4d468447baff173b4390ca40185bd60ac
+      image: ghcr.io/nikitabarskov/base-ci:latest@sha256:0ee9cab53430658891d14b0ca90d9f1f91985f55f0dfbcc70187907ecaa9aa9b
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
