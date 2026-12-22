@@ -154,6 +154,26 @@ locals {
         "logseq",
       ]
     }
+    "poolside" = {
+      description = "Native swim workout planner for macOS and iOS. Create, edit and export structured pool swims to Apple Watch using WorkoutKit, with conversational AI coaching planned."
+      visibility  = "private"
+      topics = [
+        "swift",
+        "swiftui",
+        "macos",
+        "ios",
+        "apple-watch",
+        "workoutkit",
+        "swimming",
+        "swim-training",
+        "workout-planner",
+        "structured-workouts",
+        "fitness",
+        "interval-training",
+        "apple-ecosystem",
+        "offline-first",
+      ]
+    }
     "pytest-table-driven-tests" = {
       description = "Table-driven tests with pytest, shown on a small FastAPI URL shortener"
       visibility  = "public"
