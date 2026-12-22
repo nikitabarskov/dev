@@ -20,8 +20,6 @@ resource "github_repository" "template" {
 
   topics = ["template"]
 
-  vulnerability_alerts = true
-
   lifecycle {
     ignore_changes = [
       security_and_analysis,
@@ -60,8 +58,6 @@ resource "github_repository" "fork" {
   source_repo  = each.value.source_repo
   description  = each.value.description
   topics       = lookup(each.value, "topics", null)
-
-  vulnerability_alerts = true
 
   lifecycle {
     precondition {
@@ -292,8 +288,6 @@ resource "github_repository" "main" {
 
   topics = each.value.topics
 
-  vulnerability_alerts = true
-
   lifecycle {
     ignore_changes = [
       security_and_analysis,
@@ -309,6 +303,19 @@ resource "github_repository" "main" {
 
   archived           = each.value.archived
   archive_on_destroy = true
+}
+
+resource "github_repository_vulnerability_alerts" "main" {
+  for_each = {
+    for name, repository in merge(
+      { template = github_repository.template },
+      github_repository.fork,
+      github_repository.main,
+    ) : name => repository.name if !repository.archived
+  }
+
+  repository = each.value
+  enabled    = true
 }
 
 resource "github_branch_default" "main" {
