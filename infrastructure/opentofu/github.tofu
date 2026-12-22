@@ -33,6 +33,31 @@ resource "github_repository" "template" {
 }
 
 locals {
+  github_forks = {
+    # "my-fork" = {
+    #   source_owner = "upstream-owner"
+    #   source_repo  = "upstream-repo"
+    #   description  = "My fork of upstream-repo"
+    #   topics       = ["example"]
+    # }
+  }
+}
+
+resource "github_repository" "fork" {
+  for_each = local.github_forks
+
+  name         = each.key
+  fork         = true
+  source_owner = each.value.source_owner
+  source_repo  = each.value.source_repo
+  description  = each.value.description
+  topics       = lookup(each.value, "topics", null)
+
+  archived           = lookup(each.value, "archived", false)
+  archive_on_destroy = true
+}
+
+locals {
   github_repository_default = {
     archived               = false
     description            = ""
