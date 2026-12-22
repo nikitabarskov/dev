@@ -34,15 +34,17 @@ resource "github_repository" "template" {
 
 locals {
   github_forks = {
-    # "my-fork" = {
-    #   source_owner = "upstream-owner"
-    #   source_repo  = "upstream-repo"
-    #   description  = "My fork of upstream-repo"
-    #   topics       = ["example"]
-    # }
+    "autoconsent" = {
+      source_owner = "duckduckgo"
+      source_repo  = "autoconsent"
+      description  = ""
+      topics       = []
+    }
   }
 }
 
+# GitHub sets fork visibility from the upstream repository.
+#trivy:ignore:GIT-0001
 resource "github_repository" "fork" {
   for_each = local.github_forks
 
@@ -52,6 +54,8 @@ resource "github_repository" "fork" {
   source_repo  = each.value.source_repo
   description  = each.value.description
   topics       = lookup(each.value, "topics", null)
+
+  vulnerability_alerts = true
 
   archived           = lookup(each.value, "archived", false)
   archive_on_destroy = true
