@@ -82,8 +82,9 @@ just plan
 - Run `op run -- just <cmd>` to inject secrets from 1Password when needed.
 - Backend is disabled for local runs (`tofu init -backend=false`).
 - In `github.tofu`, add forks to `local.github_forks` and template-based
-  repositories to `local.github_repositories`. Forks inherit upstream visibility
-  and do not use the template or the branch rules for `main`.
+  repositories to `local.github_repositories`. Only public repositories can be
+  forked in this configuration. Forks do not use the template or the branch
+  rules for `main`.
 - Active repositories come first, in alphabetical order. Archived repositories
   follow the `# Archived` comment, in alphabetical order, with
   `archived = true`.

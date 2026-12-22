@@ -43,19 +43,32 @@ locals {
   }
 }
 
-# GitHub sets fork visibility from the upstream repository.
+data "github_repository" "fork_source" {
+  for_each = local.github_forks
+
+  full_name = "${each.value.source_owner}/${each.value.source_repo}"
+}
+
 #trivy:ignore:GIT-0001
 resource "github_repository" "fork" {
   for_each = local.github_forks
 
   name         = each.key
   fork         = true
+  visibility   = "public"
   source_owner = each.value.source_owner
   source_repo  = each.value.source_repo
   description  = each.value.description
   topics       = lookup(each.value, "topics", null)
 
   vulnerability_alerts = true
+
+  lifecycle {
+    precondition {
+      condition     = data.github_repository.fork_source[each.key].visibility == "public"
+      error_message = "Choose a public source for ${each.key}. GitHub forks inherit the visibility of their source."
+    }
+  }
 
   archived           = lookup(each.value, "archived", false)
   archive_on_destroy = true
